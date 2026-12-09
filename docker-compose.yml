@@ -1,0 +1,12 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_GIS_PRIMARY_BASE_URL: ${VITE_GIS_PRIMARY_BASE_URL:-https://mpurbangis.in}
+        VITE_GIS_SECONDARY_BASE_URL: ${VITE_GIS_SECONDARY_BASE_URL:-https://urbangis.mp.gov.in}
+    container_name: garud-webgis
+    ports:
+      - "${VITE_PORT:-3000}:80"
+    restart: unless-stopped

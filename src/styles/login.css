@@ -1,0 +1,3 @@
+/* Login feedback styles are scoped to the NextGen portal login modal. */
+.login-error { min-height: 1rem; margin-top: .4rem; color: #fca5a5; font-size: .75rem; }
+#portalLoginForm button[disabled] { cursor: wait; opacity: .7; }
