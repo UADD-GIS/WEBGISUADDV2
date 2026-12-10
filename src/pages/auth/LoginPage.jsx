@@ -64,7 +64,7 @@ export default function LoginPage() {
             left: "1.25rem",
             color: "#cbd5e1",
             textDecoration: "none",
-            font: "600 0.875rem 'Plus Jakarta Sans', sans-serif",
+            font: "600 0.875rem 'Inter', system-ui, -apple-system, sans-serif",
             zIndex: 60
           }}
         >

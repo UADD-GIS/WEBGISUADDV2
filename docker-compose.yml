@@ -8,5 +8,5 @@ services:
         VITE_GIS_SECONDARY_BASE_URL: ${VITE_GIS_SECONDARY_BASE_URL:-https://urbangis.mp.gov.in}
     container_name: garud-webgis
     ports:
-      - "${VITE_PORT:-3000}:80"
+      - "${VITE_PORT:-3001}:80"
     restart: unless-stopped

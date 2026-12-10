@@ -7,7 +7,7 @@ import {
   toggleLayer
 } from "../../lib/redux/slices/layerSlice";
 import { toggleLeftSidebar } from "../../lib/redux/slices/uiSlice";
-import { makeLayerKey } from "../../services/arcgis.service";
+import LayerGroupTree from "./LayerGroupTree";
 
 export default function LeftLayerSidebar() {
   const dispatch = useAppDispatch();
@@ -21,8 +21,6 @@ export default function LeftLayerSidebar() {
       ])
     )
   );
-
-  const q = searchQuery.trim().toLowerCase();
 
   const toggleGroup = (title) => {
     setCollapsedGroups((prev) => ({ ...prev, [title]: !prev[title] }));
@@ -60,51 +58,13 @@ export default function LeftLayerSidebar() {
       </div>
 
       <div id="layerPanel">
-        {GIS_LAYERS.map((group) => {
-          const matchingLayers = (group.layers || []).filter(
-            (layer) =>
-              !q ||
-              layer.title.toLowerCase().includes(q) ||
-              group.title.toLowerCase().includes(q)
-          );
-          if (q && matchingLayers.length === 0) return null;
-
-          const isCollapsed = q ? false : Boolean(collapsedGroups[group.title]);
-
-          return (
-            <div key={group.title} className="layer-group">
-              <div className="group-header" onClick={() => toggleGroup(group.title)}>
-                <span>{group.title}</span>
-                <span>
-                  <i className={`fa-solid fa-circle-chevron-${isCollapsed ? "right" : "down"}`} />
-                </span>
-              </div>
-
-              <div className={`group-content ${isCollapsed ? "collapsed" : ""}`}>
-                {matchingLayers.map((layer) => {
-                  const key = makeLayerKey(group.url, layer.id);
-                  const checked = Boolean(checkedLayers[key]);
-                  return (
-                    <div key={key} className="layer-row">
-                      <label>
-                        <input
-                          type="checkbox"
-                          data-url={group.url}
-                          data-layerid={layer.id}
-                          checked={checked}
-                          onChange={(e) =>
-                            dispatch(toggleLayer({ key, checked: e.target.checked }))
-                          }
-                        />{" "}
-                        {layer.title}
-                      </label>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+        <LayerGroupTree
+          checkedLayers={checkedLayers}
+          searchQuery={searchQuery}
+          collapsedGroups={collapsedGroups}
+          onToggleGroup={toggleGroup}
+          onToggleLayer={(key, checked) => dispatch(toggleLayer({ key, checked }))}
+        />
       </div>
 
       <div className="clear-btn-box">

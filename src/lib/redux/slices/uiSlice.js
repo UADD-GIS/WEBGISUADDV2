@@ -21,9 +21,15 @@ const uiSlice = createSlice({
     },
     setActiveRightTool(state, action) {
       state.activeRightTool = action.payload || "statistics";
+      state.misDashboardOpen = false;
+      state.waterScadaOpen = false;
     },
     setMisDashboardOpen(state, action) {
       state.misDashboardOpen = Boolean(action.payload);
+      if (state.misDashboardOpen) {
+        state.waterScadaOpen = false;
+        state.mapPrintOpen = false;
+      }
     },
     openMisMapPopup(state, action) {
       state.misMapPopup = { open: true, ...action.payload };
@@ -33,9 +39,15 @@ const uiSlice = createSlice({
     },
     setWaterScadaOpen(state, action) {
       state.waterScadaOpen = Boolean(action.payload);
+      if (state.waterScadaOpen) {
+        state.misDashboardOpen = false;
+      }
     },
     setMapPrintOpen(state, action) {
       state.mapPrintOpen = Boolean(action.payload);
+      if (state.mapPrintOpen) {
+        state.misDashboardOpen = false;
+      }
     },
     setDataGridOpen(state, action) {
       state.dataGridOpen = Boolean(action.payload);
@@ -45,6 +57,9 @@ const uiSlice = createSlice({
     },
     setChatOpen(state, action) {
       state.chatOpen = Boolean(action.payload);
+      if (state.chatOpen) {
+        state.misDashboardOpen = false;
+      }
     }
   }
 });

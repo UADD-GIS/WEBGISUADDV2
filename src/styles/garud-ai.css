@@ -33,7 +33,7 @@
   overflow: hidden;
   color: var(--ai-ink);
   background: #f4f8ff;
-  font: 14px/1.5 "Segoe UI", Arial, sans-serif;
+  font: 14px/1.5 "Inter", system-ui, -apple-system, sans-serif;
 }
 .ai-header {
   min-height: 76px;
@@ -116,7 +116,7 @@
 .suggestion-grid { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
 .suggestion {
   min-height: 29px; padding: 6px 9px; border: 1px solid #dceaff; border-radius: 16px;
-  color: #1765c4; background: #edf5ff; cursor: pointer; font: 600 10px/1.2 "Segoe UI", Arial, sans-serif;
+  color: #1765c4; background: #edf5ff; cursor: pointer; font: 600 10px/1.2 "Inter", system-ui, -apple-system, sans-serif;
   transition: .18s;
 }
 .suggestion:hover { border-color: #89baff; color: #064ea9; background: #e1efff; transform: translateY(-1px); }
@@ -135,7 +135,7 @@
 .ai-result-extra li { margin: 3px 0; }
 .ai-result-source { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid #e1eaf5; color: #7a8da7; font-size: 9px; }
 .ai-result-actions { margin-top: 7px; display: flex; gap: 6px; }
-.ai-result-action { padding: 5px 8px; border: 1px solid #d2e4fc; border-radius: 7px; color: #125ebc; background: #fff; cursor: pointer; font: 600 10px "Segoe UI", Arial, sans-serif; }
+.ai-result-action { padding: 5px 8px; border: 1px solid #d2e4fc; border-radius: 7px; color: #125ebc; background: #fff; cursor: pointer; font: 600 10px "Inter", system-ui, -apple-system, sans-serif; }
 .ai-result-action:hover { background: #eaf3ff; }
 .ai-message time, .user-message time { margin: 4px 4px 0; display: block; color: #8495ac; font-size: 9px; }
 .user-message time { color: rgba(255,255,255,.73); text-align: right; }
@@ -147,7 +147,7 @@
 .typing-area input {
   width: 0; min-width: 0; height: 43px; flex: 1; padding: 0 12px;
   border: 1px solid #cddcf0; border-radius: 11px; outline: none; color: #213c60; background: #fff;
-  font: 12px "Segoe UI", Arial, sans-serif; transition: border-color .18s, box-shadow .18s;
+  font: 12px "Inter", system-ui, -apple-system, sans-serif; transition: border-color .18s, box-shadow .18s;
 }
 .typing-area input::placeholder { color: #8091a9; }
 .typing-area input:focus { border-color: #5fa1f1; box-shadow: 0 0 0 3px rgba(49,129,226,.12); }
